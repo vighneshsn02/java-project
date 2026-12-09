@@ -152,16 +152,23 @@ public class MinimalistPlayerFrame extends JFrame {
 
         navPlayerBtn = createNavButton("Player", true);
         navDatasheetBtn = createNavButton("User Datasheet", false);
+        JButton signOutBtn = createGhostButton("Sign Out");
 
         navPlayerBtn.addActionListener(e -> switchView("PLAYER"));
         navDatasheetBtn.addActionListener(e -> {
             syncDatasheetFields();
             switchView("DATASHEET");
         });
+        signOutBtn.addActionListener(e -> {
+            manager.stopAudio();
+            new LoginFrame(manager).setVisible(true);
+            dispose();
+        });
 
         navPanel.add(headerUserBadge);
         navPanel.add(navPlayerBtn);
         navPanel.add(navDatasheetBtn);
+        navPanel.add(signOutBtn);
 
         header.add(brandPanel, BorderLayout.WEST);
         header.add(navPanel, BorderLayout.EAST);

@@ -1,7 +1,7 @@
 package com.musicapp;
 
 import com.musicapp.service.PlaylistManager;
-import com.musicapp.ui.MinimalistPlayerFrame;
+import com.musicapp.ui.LoginFrame;
 
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -18,8 +18,8 @@ public class Main {
                 // Default look and feel is fine
             }
             PlaylistManager manager = new PlaylistManager();
-            MinimalistPlayerFrame frame = new MinimalistPlayerFrame(manager);
-            frame.setVisible(true);
+            LoginFrame login = new LoginFrame(manager);
+            login.setVisible(true);
         });
     }
 }

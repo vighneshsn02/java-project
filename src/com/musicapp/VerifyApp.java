@@ -6,6 +6,7 @@ import com.musicapp.model.PodcastEpisode;
 import com.musicapp.model.Song;
 import com.musicapp.model.UserDatasheet;
 import com.musicapp.service.DatasheetStorage;
+import com.musicapp.service.EmailJsService;
 import com.musicapp.service.PlaylistManager;
 import com.musicapp.structure.PlaylistStack;
 
@@ -82,6 +83,17 @@ public class VerifyApp {
         assertTrue(manager.getHistorySize() == 1, "History size should be 1 after pop");
         assertTrue(manager.goBackPop() == null && manager.isHistoryEmpty(), "Popping last item should empty stack");
         manager.stopAudio();
+
+        // 4. Verify EmailJsService config & payload generation
+        Path tempProps = Files.createTempFile("emailjs_test_", ".properties");
+        EmailJsService emailJs = new EmailJsService(tempProps);
+        assertTrue(!emailJs.isConfigured(), "Fresh EmailJsService should not be configured");
+        emailJs.saveConfig("svc_test", "tpl_test", "pub_test", "");
+        assertTrue(emailJs.isConfigured(), "EmailJsService should be configured after saveConfig");
+        String json = emailJs.buildPayloadJson(sheet);
+        assertTrue(json.contains("\"service_id\":\"svc_test\"") && json.contains("Successfully logined"),
+                "EmailJS JSON payload should include service_id and login message");
+        Files.deleteIfExists(tempProps);
 
         System.out.println("ALL CHECKS PASSED");
     }
